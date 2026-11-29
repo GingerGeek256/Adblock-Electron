@@ -19,6 +19,15 @@ Cosmetic filtering and script injection to sub_frames and main_frame with no cro
 
 The supplied [adtidy-filter-mirror](https://github.com/gingergeek8192/adtidy-filter-mirror) repository is intended to be cloned by consumer developers who want to maintain their own filter resources rather than depend on the original repository.
 
+A standalone demo application is available at [Adblock-Electron-Demo-App](https://github.com/gingergeek8192/Adbock-Electron-Demo-App) — tested against real-world ad, tracker, and popup-heavy streaming sites with cross-origin iframes.
+
+```bash
+git clone https://github.com/gingergeek8192/Adbock-Electron-Demo-App
+cd Adbock-Electron-Demo-App
+npm install
+npm start
+```
+
 Adblock-Electron updates every 12 hours by fetching from the fastest-responding of the adtidy-filter-mirror. <br> 
 The [adtidy-filter-mirror](https://github.com/gingergeek8192/adtidy-filter-mirror) is maintained for Adblock-Electron's first-run and update redundancy, utilizing four hosts (AdTidy, GitHub, jsDelivr, GitLab) across three independent CDN networks `Qrator`, `Fastly` and `Cloudflare`.<br>
 
