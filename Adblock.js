@@ -38,10 +38,6 @@ const Adblock = {
      * @returns {boolean} true - Initialization started, listen for 'adblock-resources' event
      */
     setResources: ({
-        // Adblock is asynchronous by design, however, when initialised in sync mode,
-        // the engine builds synchronously. On first run, files are downloaded asynchronously
-        // and do not block app startup. On subsequent startups, calling setResources()
-        // from app.whenReady() ensures the engine is built before the application window appears.
         withLanguageSpecific = "en",
         withCloneMirror = { 
             account: 'gingergeek8192',
@@ -86,7 +82,7 @@ const Adblock = {
     /**
     * Event fires if offline is confirmed.
     * 
-    * Offline is considered confirmed if no filters CDN is reachable, 
+    * Offline is considered confirmed if all cases are true - filters CDN is unreachable, 
     * 
     * if generate 204 is unreachable and if electron net.isOnline is false 
      * @param {*} callback 
@@ -104,7 +100,7 @@ const Adblock = {
     /**
      * Fires once online is confirmed. Only fires after offline was confirmed.
      * 
-     * Online is considered confirmed any filters CDN is reachable
+     * Online is considered confirmed any filters CDN is reachable and Electron's isOnline returns true
      * @param {*} callback 
      */
     onlineReady(callback) {
@@ -133,9 +129,15 @@ const Adblock = {
     Adblock.once("adblock-loadURL-ready", callback);
     },
     /**
-     * ERROR WRITE_PERMISSION 100% - Adblock will function and cache on write permission
+     * @return ERROR  WRITE_PERMISSION 100  
+     * - Adblock will function by downloading list files. 
+     * Caches are written once write permissions are enabled. 
      * 
-     * ERROR RESOURCE_DOWNLOAD 0 - 100% - Adblock will function with n% of total cached files. 
+     * @return ERROR RESOURCE_DOWNLOAD  0 to 100
+     * - When consumer hosted filter lists are unreachable 
+     * Adblock will function with n% (0 -100) of total files cached.
+     * if consumer hosted mirrors are unreachable.
+     * for all configurations, the adtidy CDN is the default fallback. 
      */
     onResourceError(callback) {
         Resources.on('adblock-error', callback)
@@ -179,9 +181,8 @@ const Adblock = {
      *
      * When `true`, the consumer receives the Adblock instance bound `onBeforeRequest` handler.
      *
-     * This allows the consumer to integrate Adblock's request matching into an
-     * existing network interception layer rather than having multiple
-     * `onBeforeRequest` handlers compete for ownership.
+     * This allows the consumer to integrate Adblock's request matching into a consumer owned 
+     * `onBeforeRequest` handler.
      *
      * @param {boolean} [options.withWindowOpenHandler=false]
      * Controls ownership of Electron's `webContents.setWindowOpenHandler` handler.
@@ -190,43 +191,29 @@ const Adblock = {
      * creation by default.
      *
      * When `true`, Adblock exposes window-open decisions to the consumer through
-     * the Adblock API, allowing the consumer to determine whether a requested
+     * the public Adblock object, allowing the consumer to determine whether a requested
      * window should be allowed.
      *
      * This allows applications to retain control over their own window-opening
      * policy while still using Adblock's window filtering infrastructure.
      *
      * @param {Array<Object>} [options.withAutoAttachFilter]
-     * Controls which CDP targets Adblock automatically attaches to.
-     *
-     * The filters are passed directly to Chrome DevTools Protocol
-     * `Target.setAutoAttach`. This can be used to restrict Adblock's CDP
-     * interception to particular target types such as frames, workers,
-     * shared workers, or service workers.
-     *
-     * By default, service workers, shared workers, and workers are excluded.
-     * Supplying an empty array removes those exclusions and allows the default
-     * CDP auto-attach behavior to be used.
+     * Controls which targets Adblock tracks and attaches to.
+     * By default excludes workers, shared workers and service workers. 
+     * Care should be taken when using `withAutoAttachFilter`.
      *
      * @param {string[]} [options.withAllowIncludesArray=[]]
-     * URL substrings to explicitly allow, overriding AdGuard filtering rules.
+     * URL substrings passed with `withAllowIncludesArray` explicitly override AdGuard network rules.
+     * Matching URL string segments are sufficient however the safer approach is to pass full url strings.
      *
-     * Matching uses `url.includes()`, so partial URL matches are sufficient.
-     * URLs matching an allow-list entry bypass Adblock's filtering rules.
-     *
-     * Explicit block rules take precedence over allow-list exceptions.
      * @param {string[]} [options.withBlockIncludesArray=['devtools', 'devtool']]
-     * URL substrings to block independently of AdGuard's filtering rules.
+     * URL substrings passed with `withBlockIncludesArray` excludes independently of AdGuard's filtering rules.
      *
-     * Matching uses `url.includes()`, so partial URL matches are sufficient.
-     * By default, blocks URLs containing "devtools" or "devtool", providing
-     * additional application-specific filtering against resources associated
-     * with cdn hosted anti-dev-tools scripts / developer-tools detection.
-     *
-     * Explicit block rules take precedence over allow-list exceptions.
+     * By default, blocks cdn hosted anti-dev-tools / developer-tools detection scripts.
+     * Explicit `withAllowIncludesArray` rules take precedence over blocked urls.
      *
      * @param {boolean} [options.withConsole=false]
-     * Enables Adblock diagnostic console output.
+     * Enables console output of detailed frame level protocol enablement and Adblock injection tracking.
      */
     createAdblock({
     webContents = null,
@@ -326,7 +313,7 @@ const Adblock = {
     /**
      * Registers a consumer handler for window-open requests.
      *
-     * Only available when `withWindowOpenHandler: true` is passed
+     * Only available after `withWindowOpenHandler: true` is passed
      * to `createAdblock()`.
      *
      * Electron's `webContents.setWindowOpenHandler()` is registered

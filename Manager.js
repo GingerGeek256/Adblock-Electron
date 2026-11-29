@@ -36,8 +36,8 @@ const Manager = {
             })
         }
         /**
-         * Enables or disables CDP protocols for a session by sending the appropriate enable/disable command for each.
-         * Skips protocols already in the requested state. Registers the session first unless `isRetry` is set.
+         * Enables or disables protocols for a session by sending the appropriate enable/disable command for each.
+         * 
          * @param {object} [options]
          * @param {Array[]} [options.Protocols]
          * @param {string} [options.sessionId]
@@ -82,19 +82,15 @@ const Manager = {
             return !this[sessionId].isLimited
         }
         /**
-         * Ensures all protocols are enabled for `sessionId`. Retries failed protocols once via `tryLock`.
+         * Enables protocol for a given `sessionId`.
          * @param {string} sessionId
          * @returns {Promise<boolean|void>}
          */
         async _protocolEnable(sessionId) {
-            // Protocol initialisation is expected to succeed on the first attempt.
-            // Months of real-world testing have shown no indication of sessions being
-            // removed during this process.
-            //
-            // The retry mechanism is precautionary rather than operationally necessary.
-            // It provides a limited recovery opportunity for unexpected enablement failures,
-            // without introducing repeated retries or unnecessary delays into the normal path.
-            //
+            // Note that retry is limited by design and was implemented based on a theoretical requirement that expired sessions should not continue to retry.
+            // Extensive real world testing in development indicates that retry is actually redundant and (backed by `withConsole` terminal and devtools output) 
+            // confirms consistent protocol enablement, network blocking, frame / session Id tracking, scriptlet and cosmetic injection to top level and 
+            // all nested frames.
             if (!this.tryLock) {
                 await this._sessionProtocols({
                     Protocols: this[sessionId].Protocols.filter(p => this[sessionId].InActiveToolSet.has(p[3])),
@@ -135,7 +131,7 @@ const Manager = {
             })
         }
         /**
-         * Returns whether all protocols are enabled for `sessionId`.
+         * Returns true indicating all applicable protocols enabled for a given session.
          * @param {string} sessionId
          * @returns {{ enabled: boolean, sessionId: string }}
          */
@@ -146,7 +142,7 @@ const Manager = {
             }) 
         }
         /**
-         * Checks each active child session is still live, cleans up dead sessions, and drains `sessionIds`.
+         * Checks each active child session is still live, cleans up dead sessions, and drains enqueued `sessionIds`.
          * Removes sessionIds from url tracking Map().
          * Reschedules itself while pending sessions remain.
          * @returns {Promise<void>}
@@ -170,9 +166,11 @@ const Manager = {
                     if (this.withConsole) report.Cleaning.push(id)
                     void this._activeProtocol({ sessionId: id })
                 }
-                // This is supposed to be inside the loop brace. 
-                // Better to be early to the CDParty and get kicked out late 
+                // This - IS INTENTIONAL - inside the loop.
+
+                // Better to be early to the CDParty and get kicked out late,
                 // than face traffic delays and leave on the dot!
+
                 if (this.sessionIds.size > 0) {
                     for (const sid of [...this.sessionIds]) {
                         if (this.withConsole) 
@@ -236,10 +234,11 @@ const Manager = {
                         return true
                     }
                 }
+                AdblockURL = new this.AdblockURL(url)
                 if (
                     URLObject.pathname !== AdblockURL.pathname 
                     || URLObject.search !== AdblockURL.search
-                    // URLObject.hash !== AdblockURL.hash not used in tsurlfilters
+                    // URLObject.hash !== AdblockURL.hash not used in tsurlfilters AFAICS
                 ) {
                     this.allFramesSessionIdEuwArElMap.set(sessionId, AdblockURL)
                     return true
@@ -247,7 +246,7 @@ const Manager = {
             }
         }
         /**
-         * Enables all CDP protocols for `sessionId`, adds it to `cdpActiveSessionIds` on success,
+         * Enables all protocols on all sessions, adds id to `cdpActiveSessionIds` on success,
          * sets auto-attach, and enables Page lifecycle events for the main session.
          * The protocol enable promise is stored at `isReady[sessionId].ready` — no CDP commands
          * for this session will execute until the ready state promise resolves.

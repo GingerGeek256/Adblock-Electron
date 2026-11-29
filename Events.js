@@ -28,7 +28,7 @@ const Events = {
       });
   },
   /**
-   * Emits `adblock-loadURL-ready` once the owning `BrowserWindow` exists and is not destroyed.
+   * Emits `adblock-loadURL-ready` once the owning `BrowserWindow` exists.
    * @returns {void}
    */
   _emitLoadUrlReady() {
@@ -37,7 +37,7 @@ const Events = {
     this.emit("adblock-loadURL-ready");
   },
   /**
-   * Emits `adblock-onBeforeRequest-ready` with `(instance, id)` once the owning `BrowserWindow` exists and is not destroyed.
+   * Emits `adblock-onBeforeRequest-ready` with `(instance, id)` once the owning `BrowserWindow` exists.
    * Only fires when `withBeforeRequest: true`.
    * @returns {void}
    */
@@ -48,8 +48,8 @@ const Events = {
   },
   /**
    * Attaches `did-start-loading`, `did-start-navigation`, and `did-frame-finish-load`
-   * listeners to drive limited scope main-frame CSS/JS injection.
-   * Skips same-document navigation, sub-frame navigation, and `about:blank`.
+   * listeners. Drives initial main-frame CSS rules and JS scriptlet injection.
+   * Skips same-document, sub-frame navigation, and `about:blank` navigation.
    * @param {(filters: object, frameId: string, type: 'main') => void} callBack
    * @returns {void}
    */
@@ -78,7 +78,7 @@ const Events = {
                 );
               }
             })
-            .catch(() => {/* no actionable mitigation or fatal propagation */});
+            .catch(() => {/* No actionable mitigation. No fatal propagation */});
              this.mainLoadEvent = null;
         }
       },
@@ -86,7 +86,7 @@ const Events = {
   },
   /**
    * Sets the allow/deny decision read by `_windowOpenHandler` on the next window-open attempt.
-   * Only meaningful when `withWindowOpenHandler: true`.
+   * Only meaningful when `createAdblock` is passed `withWindowOpenHandler: true`.
    * @param {boolean} allow
    * @returns {void}
    */
@@ -95,15 +95,16 @@ const Events = {
   },
   /**
    * Registers `webContents.setWindowOpenHandler`.
-   * `withWindowOpenHandler: false` — denies all window-open requests internally.
-   * `withWindowOpenHandler: true` — emits `adblock-setWindowOpenHandler-ready` with `(instance, details)`; decision set via `openWindow()`.
+   * When setting `withWindowOpenHandler: false` — all window-open requests are denied internally.
+   * When setting `withWindowOpenHandler: true` — `adblock-setWindowOpenHandler-ready` emits passing `(instance, details)`. 
+   * Window open decision is then controlled setting `openWindow(true | false)` by the consumer.
    * @returns {void}
    */
   _windowOpenHandler() {
     if (this.withWindowOpenHandler) {
         // Expose consumer registration only when consumer-managed
         // window handling was explicitly enabled. Otherwise, retain
-        // the throwing placeholder to enforce the initialisation contract.
+        // the throwing placeholder to enforce the initialization contract.
       return this.webContents.setWindowOpenHandler((details) => {
         this.emit("adblock-setWindowOpenHandler-ready", this, details);
         return this.allow ? { action: "allow" } : { action: "deny" };
@@ -113,8 +114,12 @@ const Events = {
   },
   /**
    * Registers `webRequest.onBeforeRequest`.
-   * `withBeforeRequest: false` — Adblock owns the handler; cancels AdGuard matches, block-includes, and undefined hostnames.
-   * `withBeforeRequest: true` — binds and returns `webRequest.onBeforeRequest` for consumer-managed interception.
+   * When setting `withBeforeRequest: false` — Adblock owns the `onBeforeRequest` handler. 
+   * All AdGuard matches, block-includes, and edge case 'undefined' hostname requests are cancelled by Adblock-Electron unless otherwise allowed by consumer `withAllowIncludesArray`.
+   * 
+   * When setting `withBeforeRequest: true` — Adblock-Electron binds `webRequest.onBeforeRequest` to the Adblock instance 
+   * Exposing Adblock.onBeforeRequest and Adblock.match(url) to the consumer callback.
+   * 
    * @returns {Function|void}
    */  
   _beforeRequest() {

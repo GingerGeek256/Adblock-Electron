@@ -1,13 +1,11 @@
 const Inject = {
-  // Initially using createStyleSheet, setStyleSheetText which is only visible via-inspector.
-  // createStyleSheet also has the potential to create duplicate styles.. 
-  // Where setStyleSheetText may seem to be the obvious solution,
-  // this would also require tracking the styleSheet ids and additional frame / stylesheet(id) tracking.
-  // The simplest solution to my mind presents itself. attach styles and scripts to the DOM. 
-  // Using number stripped frameId as data attribute for UID reduces the chances of anti-blocking scripts
-  // stripping the DOM of hard coded [data-ag="n"] which was the initial implementation.
+  // Initially implemented with createStyleSheet and setStyleSheetText. 
+  // The implementation introduced empty or phantom duplicates. 
+  // Due to styleSheet id tracking requirement the implementation was not investigated or developed further.
+  // Instead, appending a STYLE node to the Document HEAD using frameId as a trackable unique data attribute means easy
+  // style update without fixed data attributes.
   /**
-   * Dispatches a typed injection into the target frame via `evaluate`.
+   * Dispatches injection to the target frame.
    * @param {'nodes'|'styles'|'scripts'} type
    * @param {string} toInject - IIFE string to evaluate
    * @param {string} [sessionId='main'] - CDP session ID; `'main'` targets the main frame
@@ -36,11 +34,11 @@ const Inject = {
     }[type](toInject, sessionId);
   },
   /**
-   * Builds style and script IIFE strings from `result` and dispatches both via `_agInject`.
-   * The number-stripped `frameId` is used as the DOM `data` attribute UID.
+   * Dispatches style and script for injection.
+   * Alpha-chars of `frameId` are used as UID data-attribute .
    * @param {{ css: string, js: string }} result - AdGuard cosmetic filter result
-   * @param {string} frameId - CDP frame ID
-   * @param {string} sessionId - CDP session ID
+   * @param {string} frameId - frame ID
+   * @param {string} sessionId - session ID
    * @returns {void}
    */
   _injections(result, frameId, sessionId) {
@@ -53,7 +51,7 @@ const Inject = {
       void this._agInject(k, v, sessionId); 
   },
   /**
-   * Injects cosmetic rules into the main frame.
+   * Injects cosmetic rules into main frame.
    * @param {{ css: string, js: string }} result
    * @param {string} frameId
    * @param {string} sessionId
@@ -65,7 +63,7 @@ const Inject = {
     this._injections(result, frameId, sessionId)
   },
   /**
-   * Injects cosmetic rules into a child frame.
+   * Injects cosmetic rules into child frames.
    * @param {{ css: string, js: string }} result
    * @param {string} frameId
    * @param {string} sessionId

@@ -1,11 +1,11 @@
 /**
- * Existing injected elements are deliberately removed and replaced rather
- * than skipped because AdGuard cosmetic rules are not exclusively
- * domain-based; rules can be URL/path-specific.
- * Injections are gated in Manager.js, which prevents injecting into the
- * same sessionId / frame with the same url string twice.
+ * Existing injected style nodes are deliberately removed and replaced rather a rejecting by early return. 
+ * AdGuard cosmetic rules are not exclusively domain-based; rules can be URL/path-specific.
+ * Injections are gated in Manager.js, which prevents excessive / duplicate injection. 
+ * This arrangement was chosen as a CMA rather than requirement - since CSS is injected once for SPA(s). 
+ * CSP is not an issue for scriptlet injections since any injected JS is attached to the global Object. 
  * 
- * data-attributes are derived from frameId keeping injected STYLE nodes target-able
+ * Injected STYLE nodes are trackable by attribute - dynamic frameIds  
  */
 const IIFE = {
     style(css, id, f, s) {
@@ -14,10 +14,10 @@ const IIFE = {
             `(() => {
                 globalThis.agStyles = {
                     runStyle() {
-                        const old = document.querySelector('[data="${id}st"]')
+                        const old = document.querySelector('[data="${id}"]')
                         if (old) old.remove()
                         const s = document.createElement('style')
-                        s.setAttribute('data', '${id}st')
+                        s.setAttribute('data', '${id}')
                         s.textContent = ${JSON.stringify(css)};
                         (document.head || document.documentElement).appendChild(s)
                         ${this.withConsole ? "console.log('attached AG CSS')" : ""}
