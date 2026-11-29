@@ -67,7 +67,7 @@ Additional third-party filter list support is planned.<br> Results shown below u
 
 ## Adblock Test Logs 📋 🔥
 
-Adblock-Electron `withConsole` Detailed network blocking, pre-frame CSS/JS filter injection and session state example from [Adblock-Electron-Demo-App](https://github.com/gingergeek8192/Adbock-Electron-Demo-App). 
+Adblock-Electron `withConsole` Detailed network blocking, pre-frame CSS/JS filter injection and session state logging. Example from [Adblock-Electron-Demo-App](https://github.com/gingergeek8192/Adbock-Electron-Demo-App). 
 
 <details>
 <summary><h2>Expand Logging 🤓</h2></summary>
