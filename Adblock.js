@@ -138,6 +138,12 @@ const Adblock = {
      * Adblock will function with n% (0 -100) of total files cached.
      * if consumer hosted mirrors are unreachable.
      * for all configurations, the adtidy CDN is the default fallback. 
+     * 
+     * @return ERROR RESOURCE_OFFLINE  0 to 100
+     * - When consumer hosted filter lists are unreachable 
+     * Adblock will function with n% (0 -100) of total files cached.
+     * if consumer hosted mirrors are unreachable.
+     * for all configurations, the adtidy CDN is the default fallback. 
      */
     onResourceError(callback) {
         Resources.on('adblock-error', callback)

@@ -1,7 +1,11 @@
 import { Request, CosmeticOption, RequestType } from '@adguard/tsurlfilter'
 
 const Rules = {
-
+    /**
+     * Request type conversion electron <-> adguard
+     * @param {*} r 
+     * @returns RequestType
+     */
     _type(r) {
         return ({
             mainFrame: { adguard: RequestType.Document },
@@ -18,11 +22,21 @@ const Rules = {
             ping: { adguard: RequestType.Ping }
         })[r] ?? { adguard: RequestType.Other }
     },
-
+    /**
+     * URL matching for consumer registered onBeforeRequest callback.
+     * @param {*} url 
+     * @param {*} type 
+     * @returns boolean
+     */
     match(url, type) {
         return this.agMatch(url, type)
     },
-
+    /**
+     * Network request URL matching
+     * @param {*} url 
+     * @param {*} type 
+     * @returns boolean
+     */
     agMatch(url, type) {
         try {
             const result = this.Engine.matchRequest(
@@ -33,14 +47,22 @@ const Rules = {
                 )
             )
             .getBasicResult()
+            if (this.withConsole 
+                && (result !== null))
+                this._networkBlocked(url, type)
             return result !== null
         } 
         catch { return null }
     },
-
+    /**
+     * Cosmetic filter matching for tsurlfilter engine lookup
+     * @param {string} url
+     * @param {string} type
+     * @param {string} session
+     * @returns {CosmeticFilters | null}
+     */
     agFilters(url, type, session) {
         if (!this._urlActiveMonitor(session, url)) return null
-        // console.log('agFilters', url, type, session,  this[type === 'mainFrame'?'injectMain':'injectSub']) // TODO: Maybe make this a withConsole ??? 
         try {
             const r = this.Engine.getCosmeticResult(
                 new Request(
