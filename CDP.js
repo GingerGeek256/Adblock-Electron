@@ -83,6 +83,12 @@ const CDP = {
  * The session ID is passed to the handler, defaulting to `'main'` if not provided.
  */
   Methods: {
+
+    Media: {
+      playerEventsAdded(params, _) {
+        this.emit('kPlayer-event', { params, urls: [...this.allFramesSessionIdEuwArElMap.values()] })
+      }
+    },
     Network: {
     /**
      * 
@@ -167,9 +173,6 @@ const CDP = {
      * DOM Chrome Devtools Protocol
      */
     DOM: {
-        childNodeInserted(params, sessionId) {
-            console.log('childNodeInserted', params, sessionId)
-        },
       /**
        * Fired when `Document` has been totally updated. Node ids are no longer valid.
        * Used to inject css rules and scripts to main frame on nodeTree invalidation.
