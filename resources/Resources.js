@@ -11,10 +11,10 @@ const Resources = Object.assign(
     setResourcesLock: false,
     setupRequired: false,
     
-    _setPROPS(language, groupIds, withOwnMirror) {
+    _setPROPS(language, groupIds, withCloneMirror) {
         Object.assign(this, {
-            account: withOwnMirror.account,
-            optIns: [...new Set([...withOwnMirror.optIns, `ADTIDY`])],
+            account: withCloneMirror.account,
+            optIns: [...new Set([...withCloneMirror.optIns, `ADTIDY`])],
             opts: {
                 ADTIDY_JSON: 'downloadUrl',
                 GITHUB_PING: 'mirrorUrl',
@@ -26,42 +26,42 @@ const Resources = Object.assign(
              * Lightweight json response. Pre resource-request ping and schedule update verification.
              * @returns JSON {"ok":true,"updatedAt":"2026-11-09T16:51:28Z","nextUpdate":"2026-11-10T05:51:28Z"}
              */
-            JSDELIVR_PING: `https://cdn.jsdelivr.net/gh/${withOwnMirror.account}/adtidy-filter-mirror@main/public/ping.json`,
+            JSDELIVR_PING: `https://cdn.jsdelivr.net/gh/${withCloneMirror.account}/adtidy-filter-mirror@main/public/ping.json`,
             /**
              * Base for all jsdelivr hosted list resources - local metadata rebuild should jsdelivr or github filters.json be unreachable
              */
-            JSDELIVR_BASE: `https://cdn.jsdelivr.net/gh/${withOwnMirror.account}/adtidy-filter-mirror@main/public/extension/chromium/`,
+            JSDELIVR_BASE: `https://cdn.jsdelivr.net/gh/${withCloneMirror.account}/adtidy-filter-mirror@main/public/extension/chromium/`,
             /**
              * Jsdelivr hosted filters metadata holds all resource url entries consumed by Adblock-Electron
              */
-            JSDELIVR_JSON: `https://cdn.jsdelivr.net/gh/${withOwnMirror.account}/adtidy-filter-mirror@main/public/extension/chromium/filters.json`,
+            JSDELIVR_JSON: `https://cdn.jsdelivr.net/gh/${withCloneMirror.account}/adtidy-filter-mirror@main/public/extension/chromium/filters.json`,
 
             /**
              * Lightweight json response. Pre resource-request ping and schedule update verification.
              * @returns JSON {"ok":true,"updatedAt":"2026-11-09T16:51:28Z","nextUpdate":"2026-11-10T05:51:28Z"}
              */
-            GITHUB_PING: `https://raw.githubusercontent.com/${withOwnMirror.account}/adtidy-filter-mirror/main/public/ping.json`,
+            GITHUB_PING: `https://raw.githubusercontent.com/${withCloneMirror.account}/adtidy-filter-mirror/main/public/ping.json`,
             /**
              * Base for all github hosted list resources - local metadata rebuild should jsdelivr or github filters.json be unreachable
              */
-            GITHUB_BASE: `https://raw.githubusercontent.com/${withOwnMirror.account}/adtidy-filter-mirror/main/public/extension/chromium/`,
+            GITHUB_BASE: `https://raw.githubusercontent.com/${withCloneMirror.account}/adtidy-filter-mirror/main/public/extension/chromium/`,
             /**
              * Github hosted filters metadata holds all resource url entries consumed by Adblock-Electron
              */
-            GITHUB_JSON: `https://raw.githubusercontent.com/${withOwnMirror.account}/adtidy-filter-mirror/main/public/extension/chromium/filters.json`,
+            GITHUB_JSON: `https://raw.githubusercontent.com/${withCloneMirror.account}/adtidy-filter-mirror/main/public/extension/chromium/filters.json`,
             /**
              * Lightweight json response. Pre resource-request ping and schedule update verification.
              * @returns JSON {"ok":true,"updatedAt":"2026-11-09T16:51:28Z","nextUpdate":"2026-11-10T05:51:28Z"}
              */
-            GITLAB_PING: `https://gitlab.com/${withOwnMirror.account}/redundancy-layers/-/raw/main/public/ping.json`,
+            GITLAB_PING: `https://gitlab.com/${withCloneMirror.account}/redundancy-layers/-/raw/main/public/ping.json`,
             /**
              * Base for all gitlab hosted list resources - local metadata rebuild should jsdelivr or github filters.json be unreachable
              */
-            GITLAB_BASE: `https://gitlab.com/${withOwnMirror.account}/redundancy-layers/-/raw/main/public/extension/chromium/`,
+            GITLAB_BASE: `https://gitlab.com/${withCloneMirror.account}/redundancy-layers/-/raw/main/public/extension/chromium/`,
             /**
              * Gitlab hosted filters metadata holds all resource url entries consumed by Adblock-Electron
              */
-            GITLAB_JSON: `https://gitlab.com/${withOwnMirror.account}/redundancy-layers/-/raw/main/public/extension/chromium/filters.json`,
+            GITLAB_JSON: `https://gitlab.com/${withCloneMirror.account}/redundancy-layers/-/raw/main/public/extension/chromium/filters.json`,
             /**
              * Adtidy metadata fallback path in case primary meta source is unreachable
              */
