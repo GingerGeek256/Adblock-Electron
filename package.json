@@ -12,6 +12,7 @@
   },
   "files": [
     "Adblock.js",
+    "adblock-electron.d.ts",
     "CDP.js",
     "Events.js",
     "IIFE.js",
