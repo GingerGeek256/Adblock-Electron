@@ -1,6 +1,7 @@
 {
   "name": "adblock-electron",
   "version": "1.0.0",
+  "description": "Electron adblocking package built on AdGuard's tsurlfilter engine",
   "type": "module",
   "main": "./Adblock.js",
   "exports": {
@@ -20,14 +21,29 @@
     "Rules.js",
     "resources/",
     "url-parser/",
-    "test/",
     "README.md"
   ],
+  "keywords": [
+    "electron",
+    "adblock",
+    "adguard",
+    "tsurlfilter",
+    "cosmetic-filtering"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gingergeek8192/Adblock-Electron"
+  },
+  "bugs": {
+    "url": "https://github.com/gingergeek8192/Adblock-Electron/issues"
+  },
+  "homepage": "https://github.com/gingergeek8192/Adblock-Electron#readme",
   "dependencies": {
-    "tldts-experimental": "latest",
-    "@adguard/tsurlfilter": "^6.0.4"
+    "tldts-experimental": "7.6.3",
+    "@adguard/tsurlfilter": "6.0.4"
   },
   "peerDependencies": {
-    "electron": ">=45.0.0"
+    "electron": ">=41.0.0"
   }
 }
