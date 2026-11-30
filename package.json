@@ -1,6 +1,6 @@
 {
   "name": "adblock-electron",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Electron adblocking package built on AdGuard's tsurlfilter engine",
   "type": "module",
   "main": "./Adblock.js",
