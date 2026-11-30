@@ -6,6 +6,9 @@
   "exports": {
     ".": "./Adblock.js"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "files": [
     "Adblock.js",
     "CDP.js",

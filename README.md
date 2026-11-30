@@ -1,6 +1,6 @@
 # Adblock-Electron
 
-An Electron adblocking package built on AdGuard's `tsurlfilter` engine.
+An Electron adblocking package built on AdGuard's `tsurlfilter` engine, tested on Electron 41, 42 and 45.
 
 - **No IPC.**
 - **No Preload.** 
