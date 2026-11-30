@@ -43,21 +43,18 @@ Additional third-party filter list support is planned.<br> Results shown below u
 <td align="center">Blockify</td>
 <td align="center">Obfuscated</td>
 <td align="center">Super Adblock Test</td>
-<td align="center">Demo App</td>
 </tr>
 <tr>
 <td align="center"><a href="https://raw.githubusercontent.com/gingergeek8192/Adblock-Electron/main/docs/Ad-Blocker-Test.png"><img src="https://raw.githubusercontent.com/gingergeek8192/Adblock-Electron/main/docs/Ad-Blocker-Test.png" width="280" height="160"></a></td>
 <td align="center"><a href="https://raw.githubusercontent.com/gingergeek8192/Adblock-Electron/main/docs/Blockify.png"><img src="https://raw.githubusercontent.com/gingergeek8192/Adblock-Electron/main/docs/Blockify.png" width="280" height="160"></a></td>
 <td align="center"><a href="https://raw.githubusercontent.com/gingergeek8192/Adblock-Electron/main/docs/OBFUSCATED.png"><img src="https://raw.githubusercontent.com/gingergeek8192/Adblock-Electron/main/docs/OBFUSCATED.png" width="280" height="160"></a></td>
 <td align="center"><a href="https://raw.githubusercontent.com/gingergeek8192/Adblock-Electron/main/docs/SUPER-ADBLOCK-TEST.png"><img src="https://raw.githubusercontent.com/gingergeek8192/Adblock-Electron/main/docs/SUPER-ADBLOCK-TEST.png" width="280" height="160"></a></td>
-<td align="center"><a href="https://raw.githubusercontent.com/gingergeek8192/Adblock-Electron/main/docs/Demo-App.png"><img src="https://raw.githubusercontent.com/gingergeek8192/Adblock-Electron/main/docs/Demo-App.png" width="280" height="160"></a></td>
 </tr>
 <tr>
 <td align="center">100% - 130/130</td>
 <td align="center">97% - 58/60</td>
 <td align="center">94% - 251/267</td>
 <td align="center">90% - 440/482</td>
-<td align="center">Console - Snapshot</td>
 </tr>
 </table>
 
