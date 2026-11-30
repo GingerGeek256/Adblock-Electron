@@ -3,33 +3,35 @@
 An Electron adblocking package built on AdGuard's `tsurlfilter` engine, tested on Electron 41, 42 and 45.
 
 - **No IPC.**
-- **No Preload.** 
-- **No Hogging Electron Event Handlers.** 
+- **No Preload.**
+- **No Hogging Electron Event Handlers.**
 - **Full Cross-Origin and Same-Origin Cosmetic Filtering.**
 - **Consumer Controlled Filters Mirror**
 
 <br>
 
 Adblock-Electron lets you decide how it integrates with your application.
-<br> 
-Network request blocking without claiming ownership of `onBeforeRequest(()=>{})` or `setWindowOpenHandler(()=>{})`. 
-<br> 
-Cosmetic filtering and script injection to sub_frames and main_frame with no cross-origin restrictions.
-<br>
 
-The supplied [adtidy-filter-mirror](https://github.com/gingergeek8192/adtidy-filter-mirror) repository is intended to be cloned by consumer developers who want to maintain their own filter resources rather than depend on the original repository.
+Network request blocking without claiming ownership of `onBeforeRequest(()=>{})` or `setWindowOpenHandler(()=>{})`.
 
-A standalone demo application is available at [Adblock-Electron-Demo-App](https://github.com/gingergeek8192/Adbock-Electron-Demo-App) — tested against real-world ad, tracker, and popup-heavy streaming sites with cross-origin iframes.
+Cosmetic filtering and script injection to `sub_frames` and `main_frame` with no cross-origin restrictions.
+
+
+## Installation
 
 ```bash
-git clone https://github.com/gingergeek8192/Adbock-Electron-Demo-App
-cd Adbock-Electron-Demo-App
-npm install
-npm start
+pnpm install adblock-electron
 ```
 
-Adblock-Electron updates every 12 hours by fetching from the fastest-responding of the adtidy-filter-mirror. <br> 
-The [adtidy-filter-mirror](https://github.com/gingergeek8192/adtidy-filter-mirror) is maintained for Adblock-Electron's first-run and update redundancy, utilizing four hosts (AdTidy, GitHub, jsDelivr, GitLab) across three independent CDN networks `Qrator`, `Fastly` and `Cloudflare`.<br>
+## Demo Application
+
+A standalone [Adblock-Electron-Demo-App](https://github.com/gingergeek8192/Adbock-Electron-Demo-App) demonstrates the package working against real-world ad, tracker and popup-heavy websites, including cross-origin iframes.
+
+<br>
+
+The supplied [adtidy-filter-mirror](https://github.com/gingergeek8192/adtidy-filter-mirror) repository can be cloned by consumer developers who want to maintain their own filter resources rather than depend on the original repository.
+
+Adblock-Electron updates every 12 hours by fetching from the fastest-responding of four hosts (AdTidy, GitHub, jsDelivr, GitLab) across three independent CDN networks `Qrator`, `Fastly` and `Cloudflare`.<br>
 
 Additional third-party filter list support is planned.<br> Results shown below using Adblock-Electron default configuration
 
